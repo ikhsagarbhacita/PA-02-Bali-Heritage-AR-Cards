@@ -1,0 +1,477 @@
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #d9b977;
+    --cream: #f5efdf;
+    --dark: #20251f;
+    --green: #3c5743;
+    --muted: #b9c1b4;
+    --border: #ffffff20;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    color: var(--cream);
+    font-family: "Plus Jakarta Sans", Arial, sans-serif;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+h1, h2, h3, h4 {
+    font-family: "Outfit", sans-serif;
+}
+
+button {
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--cream);
+    background: #252e26;
+    border: 1px solid #ffffff25;
+    border-radius: 8px;
+    padding: 12px 18px;
+    cursor: pointer;
+    transition: background .18s, border-color .18s;
+}
+
+button:hover {
+    background: #465b43;
+    border-color: var(--gold);
+}
+
+button.primary {
+    background: var(--gold);
+    color: #25291f;
+    border-color: var(--gold);
+}
+
+button.primary:hover {
+    background: #f0d69c;
+}
+
+/* MAIN MENU */
+
+#mainMenu {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background:
+        linear-gradient(
+            90deg,
+            #101c16ed 0%,
+            #101c16ba 40%,
+            #101c1630 100%
+        ),
+        url("../assets/images/bali_landscape.jpg")
+        center / cover;
+    display: flex;
+    align-items: center;
+    padding: 8%;
+}
+
+.menu-top {
+    position: absolute;
+    top: 35px;
+    left: 8%;
+    right: 8%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.menu-content {
+    max-width: 760px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.menu-content h1 {
+    margin: 20px 0;
+    font-size: clamp(80px, 13vw, 155px);
+    line-height: .85;
+    font-weight: 800;
+    letter-spacing: -4px;
+}
+
+.menu-content h1 span {
+    display: block;
+    color: var(--gold);
+    font-size: clamp(25px, 4vw, 52px);
+    font-weight: 500;
+    letter-spacing: 3px;
+    margin-top: 18px;
+}
+
+.menu-content p {
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 540px;
+    color: #e1e5da;
+    margin: 30px 0;
+}
+
+.menu-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.menu-actions button {
+    padding: 15px 24px;
+}
+
+.menu-stats {
+    display: flex;
+    gap: 35px;
+    margin-top: 45px;
+    border-top: 1px solid #ffffff35;
+    padding-top: 25px;
+}
+
+.menu-stats strong {
+    display: block;
+    font-family: "Outfit", sans-serif;
+    font-size: 32px;
+    color: var(--gold);
+}
+
+.menu-stats span {
+    font-size: 12px;
+    color: #e0e5d9;
+}
+
+.menu-footer {
+    position: absolute;
+    bottom: 25px;
+    left: 8%;
+    font-size: 11px;
+    color: #d0d7cc;
+}
+
+/* HUD */
+
+#hud {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+}
+
+#hud button {
+    pointer-events: auto;
+}
+
+.brand {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    min-width: 245px;
+    padding: 18px;
+    border-radius: 12px;
+    background: #20291feb;
+    border: 1px solid #ffffff20;
+    backdrop-filter: blur(10px);
+}
+
+.brand small {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gold);
+}
+
+.brand h2 {
+    margin: 6px 0 12px;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+#progress {
+    font-size: 11px;
+    color: #d5ddcf;
+}
+
+.progress-track {
+    width: 100%;
+    height: 6px;
+    margin-top: 10px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #ffffff20;
+}
+
+.progress-fill {
+    width: 0;
+    height: 100%;
+    background: var(--gold);
+    transition: width .25s;
+}
+
+.toolbar {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+#navigation {
+    position: absolute;
+    bottom: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 96%;
+    padding: 9px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: #20291fee;
+    border: 1px solid #ffffff20;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+}
+
+#navigation button.active {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+#hint {
+    position: absolute;
+    bottom: 16px;
+    width: 100%;
+    text-align: center;
+    font-size: 11px;
+    text-shadow: 0 2px 5px black;
+}
+
+/* INFORMATION PANEL */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: #101810aa;
+    backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.panel {
+    position: relative;
+    width: min(850px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 35px;
+    background: #222c23;
+    border: 1px solid #d9b97755;
+    border-radius: 18px;
+    box-shadow: 0 25px 70px #0006;
+}
+
+.panel h1 {
+    font-size: 38px;
+    margin: 12px 0;
+    font-weight: 600;
+}
+
+.panel h2 {
+    color: var(--gold);
+    font-weight: 500;
+}
+
+.panel h3 {
+    color: var(--gold);
+}
+
+.panel p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #e2e7dc;
+}
+
+.category {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    font-weight: 700;
+}
+
+.close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: 9px 13px;
+}
+
+.cover {
+    display: block;
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.cover.map {
+    height: auto;
+    max-height: 380px;
+    object-fit: contain;
+    background: #fff;
+}
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.tabs .active {
+    color: var(--dark);
+    background: var(--gold);
+}
+
+.option {
+    width: 100%;
+    text-align: left;
+    margin: 7px 0;
+    padding: 15px;
+}
+
+.option.correct {
+    background: #326348;
+}
+
+.option.wrong {
+    background: #914c40;
+}
+
+.option:disabled {
+    cursor: default;
+}
+
+.result {
+    text-align: center;
+    padding: 20px;
+}
+
+.result strong {
+    font-family: "Outfit", sans-serif;
+    font-size: 80px;
+    color: var(--gold);
+}
+
+.settings-row {
+    margin: 15px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+select, input[type="range"] {
+    width: 100%;
+}
+
+select {
+    padding: 12px;
+    color: var(--cream);
+    background: #354638;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.map-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 15px;
+    background: #394c35;
+    border-radius: 12px;
+}
+
+.map-grid button {
+    min-height: 65px;
+}
+
+.map-wide {
+    grid-column: span 2;
+}
+
+#loading {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background: #20291f;
+}
+
+.spinner {
+    width: 45px;
+    height: 45px;
+    border: 4px solid #ffffff20;
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (max-width: 800px) {
+
+    #mainMenu {
+        padding: 6%;
+    }
+
+    .menu-top {
+        left: 6%;
+        right: 6%;
+        font-size: 9px;
+    }
+
+    .toolbar {
+        top: 145px;
+        left: 15px;
+        right: 15px;
+    }
+
+    .toolbar button,
+    #navigation button {
+        padding: 9px;
+        font-size: 10px;
+    }
+
+    .panel {
+        padding: 22px;
+    }
+
+    .menu-stats {
+        gap: 20px;
+    }
+
+    .menu-stats span {
+        font-size: 10px;
+    }
+}

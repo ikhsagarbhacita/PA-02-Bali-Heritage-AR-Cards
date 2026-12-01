@@ -1,0 +1,221 @@
+
+/* BALI HERITAGE QUIZ */
+
+#heritageQuiz[hidden] {
+    display: none !important;
+}
+
+#heritageQuiz {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #24362d;
+    color: #24362d;
+    padding: 24px;
+    overflow-y: auto;
+    font-family: Arial, sans-serif;
+}
+
+.hq-container {
+    max-width: 680px;
+    margin: 25px auto;
+    background: #f4efdf;
+    border-radius: 12px;
+    padding: 32px;
+}
+
+.hq-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid #cfc8b5;
+    padding-bottom: 16px;
+}
+
+.hq-header h2 {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    margin: 0;
+}
+
+.hq-label {
+    color: #65735c;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+#heritageQuiz button {
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 6px;
+    padding: 13px 18px;
+    font-weight: bold;
+}
+
+.hq-primary {
+    background: #24362d;
+    color: #f4efdf;
+    border: none;
+}
+
+.hq-secondary {
+    background: transparent;
+    color: #24362d;
+    border: 1px solid #9b9f8c;
+}
+
+.hq-primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed !important;
+}
+
+.hq-progress {
+    height: 7px;
+    background: #ded8c6;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 22px 0;
+}
+
+.hq-progress-fill {
+    height: 100%;
+    background: #627c50;
+    transition: width 0.3s;
+}
+
+.hq-question {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    line-height: 1.4;
+    margin: 16px 0 24px;
+}
+
+.hq-options {
+    display: grid;
+    gap: 10px;
+}
+
+#heritageQuiz .hq-option {
+    text-align: left;
+    background: #faf7ee;
+    color: #24362d;
+    border: 1px solid #c9c5b4;
+    font-weight: normal;
+    line-height: 1.5;
+}
+
+#heritageQuiz .hq-option:not(:disabled):hover {
+    background: #e8e3d1;
+    border-color: #627c50;
+}
+
+#heritageQuiz .hq-option.correct {
+    background: #dce9d8;
+    border-color: #56825c;
+    color: #264a2b;
+}
+
+#heritageQuiz .hq-option.wrong {
+    background: #f1d9cf;
+    border-color: #b56b56;
+    color: #813c2e;
+}
+
+#heritageQuiz .hq-option:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.hq-feedback {
+    margin-top: 20px;
+    padding: 16px;
+    background: #e7e2d2;
+    border-left: 4px solid #627c50;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.hq-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.hq-actions button {
+    flex: 1;
+}
+
+.hq-intro {
+    font-size: 15px;
+    line-height: 1.8;
+    margin-top: 24px;
+}
+
+.hq-result {
+    text-align: center;
+    padding: 25px 0;
+}
+
+.hq-score {
+    font-family: Georgia, serif;
+    font-size: 68px;
+    color: #49684a;
+    margin: 15px 0;
+}
+
+.hq-result-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.hq-stat {
+    background: #e7e2d2;
+    padding: 18px;
+    border-radius: 8px;
+}
+
+.hq-stat strong {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.hq-review {
+    margin-top: 24px;
+}
+
+.hq-review-item {
+    border-bottom: 1px solid #cfc8b5;
+    padding: 14px 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    #heritageQuiz {
+        padding: 12px;
+    }
+
+    .hq-container {
+        margin: 10px auto;
+        padding: 20px;
+    }
+
+    .hq-header h2 {
+        font-size: 21px;
+    }
+
+    .hq-question {
+        font-size: 20px;
+    }
+
+    .hq-actions {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,327 @@
+/* Bali Heritage AR - Interface Refinement */
+
+:root {
+  --green: #20382b;
+  --gold: #d9bd80;
+  --cream: #f4efdf;
+}
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+button {
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background .15s;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+
+/* MAIN MENU */
+
+#menu {
+  background: #20382b;
+  padding: 24px;
+}
+
+.menu-content {
+  max-width: 1000px;
+  background: #f4efdf;
+  color: #20382b;
+  display: grid;
+  grid-template-columns: 42% 58%;
+  text-align: left;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.menu-cover {
+  min-height: 480px;
+  background-color: #49684a;
+  background-image:
+    linear-gradient(0deg, #14251d88, transparent),
+    url("./assets/images/candi_bentar.jpg");
+  background-position: center;
+  background-size: cover;
+  display: flex;
+  align-items: flex-end;
+  padding: 24px;
+  color: white;
+  font-family: Georgia, serif;
+  font-size: 20px;
+}
+
+.menu-details {
+  padding: 38px;
+}
+
+.menu-details .eyebrow {
+  color: #80683b;
+  letter-spacing: 2px;
+  font-size: 10px;
+}
+
+.menu-details h1 {
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.12;
+  margin: 18px 0;
+}
+
+.menu-details h1 span {
+  color: #80683b;
+}
+
+.description {
+  color: #526057;
+  font-size: 14px;
+}
+
+.stats {
+  display: none;
+}
+
+.menu-buttons {
+  margin-top: 24px;
+  gap: 8px;
+}
+
+.menu-buttons button {
+  text-align: left;
+  min-height: 44px;
+}
+
+#startBtn {
+  background: #20382b;
+  color: white;
+}
+
+.menu-buttons button.secondary {
+  color: #20382b;
+  border: none;
+  border-bottom: 1px solid #d4cebe;
+  border-radius: 0;
+  background: transparent;
+}
+
+#menuStatus {
+  color: #526057;
+  line-height: 1.5;
+}
+
+.music-toggle {
+  background: transparent;
+  border: 1px solid #a7ad9e;
+  color: #20382b;
+  font-size: 12px;
+  padding: 8px 12px;
+}
+
+/* AR CAMERA */
+
+.topbar .brand {
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.ar-actions {
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.ar-actions button {
+  font-size: 12px;
+  padding: 10px 14px;
+}
+
+#status {
+  border-radius: 6px;
+  top: 70px;
+}
+
+#scanGuide {
+  top: 43%;
+  width: min(46vw, 220px);
+  max-height: 38vh;
+  border: 2px dashed #d9bd80;
+  border-radius: 10px;
+}
+
+#scanGuide span {
+  color: white;
+  font-size: 12px;
+}
+
+.bottom-panel {
+  max-width: 430px;
+  padding: 14px;
+  border-radius: 10px;
+  background: #20382bf5;
+}
+
+.bottom-panel label {
+  letter-spacing: 1px;
+  font-size: 10px;
+}
+
+#objectName {
+  font-size: 22px;
+}
+
+#objectCategory {
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.controls {
+  gap: 5px;
+  margin: 8px 0;
+}
+
+.controls button {
+  padding: 9px 4px;
+  background: #f4efdf;
+  color: #20382b;
+}
+
+#infoBtn {
+  font-size: 13px;
+  padding: 11px;
+}
+
+/* Hide observation controls while scanning */
+
+.bottom-panel.is-scanning .controls,
+.bottom-panel.is-scanning #infoBtn {
+  display: none;
+}
+
+/* INFORMATION PANEL */
+
+.modal {
+  background: #14251dcc;
+  padding: 16px;
+}
+
+.modal-content {
+  background: #faf7ef;
+  border-radius: 8px;
+  padding: 26px;
+  max-width: 620px;
+  max-height: 85vh;
+  max-height: 85dvh;
+  border-top: 5px solid #20382b;
+}
+
+.modal-content h2 {
+  font-size: 28px;
+  margin-bottom: 18px;
+}
+
+.modal-content h3 {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  border-bottom: 1px solid #d7d0bf;
+  padding-bottom: 8px;
+  margin-top: 22px;
+  margin-bottom: 10px;
+}
+
+.modal-content p,
+.modal-content li {
+  color: #455449;
+  line-height: 1.75;
+  font-size: 14px;
+}
+
+.modal-content button {
+  background: #20382b;
+  color: #f4efdf;
+}
+
+.collection-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 14px 0;
+}
+
+.collection-item img {
+  width: 80px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.collection-item p {
+  margin: 6px 0 0;
+}
+
+.object-preview {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #d7d0bf;
+}
+
+.object-preview img {
+  width: 38%;
+  max-height: 200px;
+  object-fit: contain;
+  background: #e9e4d7;
+  border-radius: 5px;
+}
+
+.object-preview small {
+  color: #80683b;
+  line-height: 1.6;
+}
+
+.object-preview strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 24px;
+  margin-top: 8px;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  #menu {
+    padding: 12px;
+    align-items: flex-start;
+  }
+
+  .menu-content {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-cover {
+    min-height: 140px;
+    padding: 16px;
+  }
+
+  .menu-details {
+    padding: 22px;
+  }
+
+  .menu-details h1 {
+    font-size: 32px;
+  }
+
+  .modal-content {
+    padding: 18px;
+  }
+
+  .bottom-panel {
+    padding: 12px;
+  }
+
+  #scanGuide {
+    width: min(46vw, 180px);
+  }
+}

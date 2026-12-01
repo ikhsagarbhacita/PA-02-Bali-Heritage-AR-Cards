@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Bali Heritage AR Cards</title>
+
+  <meta name="description"
+        content="Media edukasi kebudayaan Bali berbasis Augmented Reality.">
+
+  <!-- A-Frame dan MindAR -->
+
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --green: #20382b;
+      --gold: #d9bd80;
+      --cream: #f4efdf;
+      --forest: #49684a;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--green);
+      color: var(--cream);
+      overflow: hidden;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    button, select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 18px;
+      font-weight: 600;
+      background: var(--gold);
+      color: var(--green);
+    }
+
+    button.secondary {
+      background: #ffffff15;
+      border: 1px solid #ffffff35;
+      color: white;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    /* MAIN MENU */
+
+    #menu {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--green);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      overflow-y: auto;
+    }
+
+    .menu-content {
+      width: 100%;
+      max-width: 520px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(32px, 7vw, 52px);
+      line-height: 1.1;
+      margin: 22px 0;
+    }
+
+    h1 span {
+      color: var(--gold);
+    }
+
+    .description {
+      color: #e0e5dc;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .menu-buttons {
+      display: grid;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .menu-footer {
+      margin-top: 20px;
+      font-size: 11px;
+      opacity: .7;
+      line-height: 1.6;
+    }
+
+    /* AR SCENE */
+
+    #arView {
+      position: fixed;
+      inset: 0;
+    }
+
+    #arView a-scene {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* AR HUD */
+
+    #hud {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    #hud button,
+    #hud select,
+    #hud .interactive {
+      pointer-events: auto;
+    }
+
+    .topbar {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand {
+      background: #20382be8;
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-family: Georgia, serif;
+      color: var(--gold);
+    }
+
+    #status {
+      position: absolute;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #20382be8;
+      border-radius: 8px;
+      padding: 10px 18px;
+      text-align: center;
+      font-size: 12px;
+      width: max-content;
+      max-width: 90%;
+    }
+
+    /* SCANNING GUIDE */
+
+    #scanGuide {
+      position: absolute;
+      left: 50%;
+      top: 43%;
+      transform: translate(-50%, -50%);
+      width: min(46vw, 220px);
+      aspect-ratio: 3 / 4;
+      max-height: 38vh;
+      border: 2px dashed var(--gold);
+      border-radius: 12px;
+    }
+
+    #scanGuide span {
+      position: absolute;
+      top: calc(100% + 12px);
+      width: 100%;
+      text-align: center;
+      color: white;
+      font-size: 12px;
+      text-shadow: 0 2px 5px black;
+    }
+
+    /* OBSERVATION PANEL */
+
+    .bottom-panel {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 14px;
+      max-width: 430px;
+      margin: auto;
+      padding: 14px;
+      border-radius: 10px;
+      background: #20382bf2;
+      border: 1px solid #d9bd8055;
+    }
+
+    .bottom-panel label {
+      font-size: 10px;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    select {
+      display: block;
+      width: 100%;
+      margin: 8px 0 12px;
+      padding: 12px;
+      background: var(--cream);
+      color: var(--green);
+      border: none;
+      border-radius: 8px;
+    }
+
+    #objectName {
+      font-family: Georgia, serif;
+      font-size: 22px;
+      margin: 8px 0 3px;
+    }
+
+    #objectCategory {
+      color: var(--gold);
+      font-size: 12px;
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin: 10px 0;
+    }
+
+    .controls button {
+      padding: 10px 4px;
+      font-size: 15px;
+    }
+
+    .full-width {
+      width: 100%;
+    }
+
+    /* INFORMATION MODAL */
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: #0009;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: var(--cream);
+      color: var(--green);
+      padding: 24px;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 620px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .modal-content h2 {
+      font-family: Georgia, serif;
+      margin-top: 0;
+    }
+
+    .modal-content p,
+    .modal-content li {
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .modal-content button {
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .collection-item {
+      padding: 12px 0;
+      border-bottom: 1px solid #20382b22;
+    }
+
+    .collection-item strong {
+      display: block;
+    }
+
+    .collection-item small {
+      color: var(--forest);
+    }
+
+  </style>
+
+  <!-- Penyesuaian desain -->
+  <link rel="stylesheet" href="./heritage-ui.css">
+
+  <!-- Heritage Quiz -->
+  <!-- <link rel="stylesheet" href="./heritage-quiz.css"> -->
+
+</head>
+
+<body>
+
+  <!-- ========================================= -->
+  <!-- MAIN MENU                                 -->
+  <!-- ========================================= -->
+
+  <section id="menu">
+
+    <div class="menu-content">
+
+      <div class="eyebrow">
+        APLIKSI AUGMENTED REALITY
+      </div>
+
+      <h1>
+        Bali Heritage<br>
+        <span>AR Cards</span>
+      </h1>
+
+      <p class="description">
+        Mengenal warisan budaya Bali melalui kartu
+        edukasi, visualisasi objek tiga dimensi,
+        dan teknologi Augmented Reality.
+      </p>
+
+      <div class="menu-buttons">
+
+        <button id="startBtn" disabled>
+          Mulai
+        </button>
+
+        <button class="secondary" id="collectionBtn">
+          Daftar Kartu
+        </button>
+
+        <button class="secondary" id="helpBtn">
+          Panduan Penggunaan
+        </button>
+
+        <button class="secondary" id="aboutBtn">
+          Tentang Aplikasi
+        </button>
+
+      </div>
+
+      <p id="menuStatus"
+         style="font-size:12px;opacity:.8"
+         role="status">
+
+        Memuat sistem AR...
+
+      </p>
+
+      <div class="menu-footer">
+        Project B - Aplikasi AR<br>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ========================================= -->
+  <!-- AR ENVIRONMENT                            -->
+  <!-- ========================================= -->
+
+  <div id="arView">
+
+    <a-scene
+      id="scene"
+
+      mindar-image="
+        imageTargetSrc: ./assets/markers/targets.mind;
+        autoStart: false;
+        maxTrack: 1;
+        uiLoading: no;
+        uiScanning: no;
+        uiError: no;
+      "
+
+      color-space="sRGB"
+
+      renderer="
+        colorManagement: true;
+        alpha: true;
+      "
+
+      vr-mode-ui="enabled: false"
+
+      device-orientation-permission-ui="enabled: false"
+
+      embedded>
+
+      <!-- Kamera -->
+
+      <a-camera
+        position="0 0 0"
+        look-controls="enabled: false">
+      </a-camera>
+
+      <!-- Pencahayaan -->
+
+      <a-entity
+        light="type: ambient; intensity: 1.3">
+      </a-entity>
+
+      <a-entity
+        light="type: directional; intensity: 1.5"
+        position="1 3 2">
+      </a-entity>
+
+      <!-- Image Target 0 -->
+      <!-- Target 1-5 dibuat oleh ar-multitarget.js -->
+
+      <a-entity
+        id="imageTarget"
+        mindar-image-target="targetIndex: 0">
+
+        <a-entity
+          id="modelPivot"
+          position="0 0 0.08">
+
+          <a-entity
+            id="arModel"
+            rotation="90 0 0">
+          </a-entity>
+
+        </a-entity>
+
+      </a-entity>
+
+    </a-scene>
+
+  </div>
+
+
+  <!-- ========================================= -->
+  <!-- AR USER INTERFACE                         -->
+  <!-- ========================================= -->
+
+  <div id="hud" hidden>
+
+    <div class="topbar">
+
+      <div class="brand">
+        Bali Heritage AR
+      </div>
+
+      <button id="backBtn">
+        Menu
+      </button>
+
+    </div>
+
+    <div id="status" role="status">
+      Arahkan kamera ke kartu
+    </div>
+
+    <div id="scanGuide">
+      <span>
+        Posisikan gambar kartu di area ini
+      </span>
+    </div>
+
+    <div class="bottom-panel interactive">
+
+      <label>
+        KOLEKSI BUDAYA
+      </label>
+
+      <!-- Dipertahankan untuk kompatibilitas JS -->
+
+      <select id="collectionSelect" hidden>
+
+        <option value="0">01. Keris Bali</option>
+        <option value="1">02. Barong</option>
+        <option value="2">03. Tari Pendet</option>
+        <option value="3">04. Candi Bentar</option>
+        <option value="4">05. Rong Tiga</option>
+        <option value="5">06. Patung Sugriwa</option>
+
+      </select>
+
+      <h2 id="objectName">
+        Pindai Kartu Edukasi
+      </h2>
+
+      <div id="objectCategory">
+        Arahkan kamera ke salah satu dari enam kartu.
+      </div>
+
+      <div class="controls">
+
+        <button id="rotateLeft"
+                title="Putar ke kiri"
+                aria-label="Putar ke kiri"
+                disabled>
+          ↶
+        </button>
+
+        <button id="rotateRight"
+                title="Putar ke kanan"
+                aria-label="Putar ke kanan"
+                disabled>
+          ↷
+        </button>
+
+        <button id="zoomOut"
+                title="Perkecil objek"
+                aria-label="Perkecil objek"
+                disabled>
+          −
+        </button>
+
+        <button id="zoomIn"
+                title="Perbesar objek"
+                aria-label="Perbesar objek"
+                disabled>
+          +
+        </button>
+
+        <button id="resetBtn"
+                title="Reset transformasi"
+                disabled>
+          Reset
+        </button>
+
+      </div>
+
+      <button id="infoBtn"
+              class="full-width"
+              disabled>
+
+        Pelajari Objek Budaya
+
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- ========================================= -->
+  <!-- INFORMATION MODAL                         -->
+  <!-- ========================================= -->
+
+  <div id="modal"
+       class="modal"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="modalTitle"
+       hidden>
+
+    <div class="modal-content">
+
+      <h2 id="modalTitle"></h2>
+
+      <div id="modalBody"></div>
+
+      <button id="closeModal">
+        Kembali
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- ========================================= -->
+  <!-- MAIN APPLICATION SCRIPT                   -->
+  <!-- ========================================= -->
+
+  <script>
+
+    // =========================================
+    // DATA KOLEKSI BUDAYA
+    // =========================================
+
+    const COLLECTIONS = [
+
+      {
+        name: "Keris Bali",
+        category: "Benda Pusaka Tradisional",
+        file: "keris bali.glb",
+
+        description: `
+
+          <h3>Pengertian</h3>
+
+          <p>
+            Keris merupakan senjata tradisional
+            sekaligus benda pusaka yang memiliki
+            nilai budaya, seni, dan simbolis.
+            Keris dikenal di berbagai wilayah
+            Nusantara, termasuk Bali.
+          </p>
+
+          <h3>Karakteristik</h3>
+
+          <p>
+            Keris memiliki bilah lurus atau berlekuk.
+            Lekukan pada bilah disebut luk, sedangkan
+            pola pada permukaan bilah dikenal
+            sebagai pamor.
+          </p>
+
+          <h3>Bagian Keris</h3>
+
+          <p>
+            Secara umum, keris terdiri dari bilah,
+            hulu atau pegangan, serta warangka
+            atau sarung keris.
+          </p>
+
+          <h3>Nilai Budaya</h3>
+
+          <p>
+            Dalam kebudayaan Bali, keris dapat
+            berkaitan dengan upacara adat,
+            identitas, dan tradisi keluarga.
+          </p>
+
+          <h3>Observasi Objek</h3>
+
+          <p>
+            Perhatikan bentuk bilah, pegangan,
+            serta detail ornamen pada model 3D.
+          </p>
+
+        `
+      },
+
+      {
+        name: "Barong",
+        category: "Kesenian Tradisional",
+        file: "barong.glb",
+
+        description: `
+
+          <h3>Pengertian</h3>
+
+          <p>
+            Barong merupakan figur dalam tradisi
+            pertunjukan Bali yang sering dikaitkan
+            dengan perlindungan dan kekuatan
+            kebaikan.
+          </p>
+
+          <h3>Karakteristik</h3>
+
+          <p>
+            Barong Ket merupakan salah satu jenis
+            Barong yang dikenal luas, dengan
+            topeng, hiasan, dan kostum yang khas.
+          </p>
+
+          <h3>Jenis Barong</h3>
+
+          <p>
+            Selain Barong Ket, terdapat berbagai
+            jenis Barong lainnya, seperti Barong
+            Bangkal, Barong Macan, dan Barong Landung.
+          </p>
+
+          <h3>Nilai Filosofis</h3>
+
+          <p>
+            Pertunjukan Barong dan Rangda sering
+            dikaitkan dengan konsep Rwa Bhineda,
+            yaitu keberadaan dua unsur yang
+            berbeda dalam kehidupan.
+          </p>
+
+          <h3>Observasi Objek</h3>
+
+          <p>
+            Amati bentuk mata, mulut, ukiran,
+            serta ornamen pada topeng Barong.
+          </p>
+
+        `
+      },
+
+      {
+        name: "Tari Pendet",
+        category: "Seni Tari Tradisional",
+        file: "patung_tari_pendet_bali_antik.glb",
+
+        description: `
+
+          <h3>Pengertian</h3>
+
+          <p>
+            Tari Pendet merupakan tari tradisional
+            Bali yang memiliki akar dalam kegiatan
+            keagamaan dan berkembang pula sebagai
+            tari penyambutan.
+          </p>
+
+          <h3>Karakteristik</h3>
+
+          <p>
+            Gerakan tangan, mata, kepala, dan tubuh
+            menjadi bagian penting dalam tari Bali.
+          </p>
+
+          <h3>Properti Tari</h3>
+
+          <p>
+            Penari Pendet umumnya membawa bokor
+            berisi bunga yang digunakan sebagai
+            bagian dari pertunjukan.
+          </p>
+
+          <h3>Nilai Budaya</h3>
+
+          <p>
+            Tari Pendet memperlihatkan hubungan
+            antara kesenian, tradisi, dan kehidupan
+            masyarakat Bali.
+          </p>
+
+          <h3>Observasi Objek</h3>
+
+          <p>
+            Perhatikan posisi tangan, sikap tubuh,
+            busana, dan properti pada patung penari.
+          </p>
+
+        `
+      },
+
+      {
+        name: "Candi Bentar",
+        category: "Arsitektur Tradisional",
+        file: "gapura_candi_bali.glb",
+
+        description: `
+
+          <h3>Pengertian</h3>
+
+          <p>
+            Candi Bentar merupakan bentuk gapura
+            terbelah yang terdiri dari dua bagian
+            menyerupai bangunan yang dipisahkan.
+          </p>
+
+          <h3>Karakteristik</h3>
+
+          <p>
+            Kedua sisi gapura umumnya memiliki
+            bentuk yang berpasangan dan tidak
+            dihubungkan oleh atap pada bagian
+            atasnya.
+          </p>
+
+          <h3>Fungsi</h3>
+
+          <p>
+            Candi Bentar digunakan sebagai pintu
+            masuk pada berbagai kompleks bangunan
+            tradisional Bali, termasuk kawasan pura.
+          </p>
+
+          <h3>Perbedaan dengan Kori Agung</h3>
+
+          <p>
+            Candi Bentar memiliki bagian atas
+            terbuka, sedangkan Kori Agung umumnya
+            memiliki struktur bagian atas yang
+            menyatukan kedua sisi pintu masuk.
+          </p>
+
+          <h3>Observasi Objek</h3>
+
+          <p>
+            Amati bentuk kedua sisi gapura,
+            susunan bangunan, dan detail ornamen
+            arsitektur tradisional.
+          </p>
+
+        `
+      },
+
+      {
+        name: "Rong Tiga",
+        category: "Arsitektur Bangunan Suci",
+        file: "rong_tiga.glb",
+
+        description: `
+
+          <h3>Pengertian</h3>
+
+          <p>
+            Rong Tiga atau Kemulan merupakan
+            salah satu bentuk pelinggih yang
+            dapat ditemukan dalam lingkungan
+            tempat suci keluarga di Bali.
+          </p>
+
+          <h3>Karakteristik</h3>
+
+          <p>
+            Bangunan ini memiliki tiga ruang
+            atau rong pada bagian atasnya.
+          </p>
+
+          <h3>Fungsi</h3>
+
+          <p>
+            Pelinggih Kemulan memiliki fungsi
+            keagamaan dalam kehidupan keluarga
+            masyarakat Hindu Bali.
+          </p>
+
+          <h3>Nilai Budaya</h3>
+
+          <p>
+            Keberadaan bangunan tersebut berkaitan
+            dengan kehidupan spiritual dan
+            tradisi keluarga.
+          </p>
+
+          <h3>Observasi Objek</h3>
+
+          <p>
+            Perhatikan jumlah ruang, struktur
+            atap, bagian dasar bangunan, dan
+            detail ornamen pada model.
+          </p>
+
+        `
+      },
+
+      {
+        name: "Patung Sugriwa",
+        category: "Warisan Kisah Ramayana",
+        file: "patung-sugriwa-bali.glb",
+
+        description: `
+
+          <h3>Pengertian</h3>
+
+          <p>
+            Sugriwa merupakan tokoh dalam kisah
+            Ramayana yang dikenal sebagai raja
+            bangsa wanara.
+          </p>
+
+          <h3>Peran dalam Cerita</h3>
+
+          <p>
+            Sugriwa menjalin hubungan dengan Rama
+            dan membantu upaya menemukan serta
+            menyelamatkan Sita.
+          </p>
+
+          <h3>Hubungan dengan Kebudayaan Bali</h3>
+
+          <p>
+            Kisah Ramayana menjadi salah satu
+            sumber inspirasi berbagai bentuk
+            kesenian, pertunjukan, dan karya
+            budaya di Bali.
+          </p>
+
+          <h3>Nilai Budaya</h3>
+
+          <p>
+            Kisah Sugriwa dapat digunakan sebagai
+            media pembelajaran mengenai kerja
+            sama, kesetiaan, dan tanggung jawab.
+          </p>
+
+          <h3>Observasi Objek</h3>
+
+          <p>
+            Amati ekspresi wajah, posisi tubuh,
+            serta ornamen yang terdapat pada
+            representasi patung Sugriwa.
+          </p>
+
+        `
+      }
+
+    ];
+
+
+    // =========================================
+    // VARIABEL APLIKASI
+    // =========================================
+
+    const $ = id => document.getElementById(id);
+
+    const scene = $("scene");
+    const target = $("imageTarget");
+    const model = $("arModel");
+    const pivot = $("modelPivot");
+
+    let arSystem = null;
+
+    let active = false;
+    let tracking = false;
+
+    let selected = 0;
+    let yaw = 0;
+    let zoom = 1;
+
+
+    // =========================================
+    // NORMALISASI MODEL 3D
+    // =========================================
+
+    model.addEventListener("model-loaded", () => {
+
+      const THREE = AFRAME.THREE;
+      const mesh = model.getObject3D("mesh");
+
+      if (!mesh) return;
+
+      // Salinan model tanpa transformasi parent.
+
+      const clone = mesh.clone(true);
+
+      clone.updateMatrixWorld(true);
+
+      const bounds = new THREE.Box3()
+        .setFromObject(clone);
+
+      const size = bounds.getSize(
+        new THREE.Vector3()
+      );
+
+      const center = bounds.getCenter(
+        new THREE.Vector3()
+      );
+
+      const largest = Math.max(
+        size.x,
+        size.y,
+        size.z
+      );
+
+      if (!Number.isFinite(largest) || largest <= 0) {
+        return;
+      }
+
+      const scale = 0.9 / largest;
+
+      const wrapper = new THREE.Group();
+
+      clone.position.sub(center);
+
+      wrapper.add(clone);
+
+      wrapper.scale.setScalar(scale);
+
+      model.setObject3D("mesh", wrapper);
+
+      $("status").textContent = tracking
+        ? "Kartu terdeteksi, objek siap"
+        : "Arahkan kamera ke kartu";
+
+    });
+
+
+    model.addEventListener("model-error", () => {
+
+      $("status").textContent =
+        "Model gagal dimuat. Periksa file GLB.";
+
+    });
+
+
+    // =========================================
+    // TRANSFORMASI MODEL
+    // =========================================
+
+    function updateTransform() {
+
+      pivot.setAttribute("rotation", {
+        x: 0,
+        y: 0,
+        z: yaw
+      });
+
+      pivot.setAttribute("scale", {
+        x: zoom,
+        y: zoom,
+        z: zoom
+      });
+
+    }
+
+
+    function resetTransform() {
+
+      yaw = 0;
+      zoom = 1;
+
+      updateTransform();
+
+    }
+
+
+    // =========================================
+    // PEMILIHAN KOLEKSI
+    // =========================================
+
+    function selectCollection(index) {
+
+      const nextIndex = Number(index);
+
+      if (!COLLECTIONS[nextIndex]) return;
+
+      selected = nextIndex;
+
+      const item = COLLECTIONS[selected];
+
+      $("objectName").textContent = item.name;
+
+      $("objectCategory").textContent =
+        item.category;
+
+      resetTransform();
+
+      model.removeAttribute("gltf-model");
+
+      model.setAttribute(
+        "gltf-model",
+        "./assets/models/" +
+        encodeURIComponent(item.file)
+      );
+
+    }
+
+
+    // =========================================
+    // INITIALIZATION
+    // =========================================
+
+    function initialize() {
+
+      arSystem =
+        scene.systems["mindar-image-system"];
+
+      if (!arSystem) {
+
+        $("menuStatus").textContent =
+          "Sistem MindAR tidak berhasil dimuat.";
+
+        return;
+
+      }
+
+      $("startBtn").disabled = false;
+
+      $("menuStatus").textContent =
+        "Aplikasi sudah siap! Gunakan Kartu Edukasi untuk memulai.";
+
+      // Model akan dimuat oleh ar-multitarget.js
+      // setelah kartu berhasil terdeteksi.
+
+    }
+
+
+    if (scene.hasLoaded) {
+
+      initialize();
+
+    } else {
+
+      scene.addEventListener(
+        "loaded",
+        initialize,
+        { once: true }
+      );
+
+    }
+
+
+    // =========================================
+    // AR SYSTEM EVENTS
+    // =========================================
+
+    scene.addEventListener("arReady", () => {
+
+      $("status").textContent =
+        "Arahkan kamera ke kartu edukasi";
+
+    });
+
+
+    scene.addEventListener("arError", () => {
+
+      active = false;
+      tracking = false;
+
+      try {
+        if (arSystem) arSystem.stop();
+      } catch (error) {
+        console.warn(error);
+      }
+
+      $("menu").hidden = false;
+      $("hud").hidden = true;
+
+      $("menuStatus").textContent =
+        "AR gagal dimulai. Periksa izin kamera dan marker.";
+
+    });
+
+
+    // =========================================
+    // START AR
+    // =========================================
+
+    $("startBtn").addEventListener("click", async () => {
+
+      if (!arSystem || active) return;
+
+      if (!window.isSecureContext) {
+
+        $("menuStatus").textContent =
+          "Kamera memerlukan HTTPS atau localhost.";
+
+        return;
+
+      }
+
+      if (!navigator.mediaDevices ||
+          !navigator.mediaDevices.getUserMedia) {
+
+        $("menuStatus").textContent =
+          "Browser tidak mendukung akses kamera.";
+
+        return;
+
+      }
+
+      active = true;
+
+      $("menu").hidden = true;
+      $("hud").hidden = false;
+      $("scanGuide").hidden = false;
+
+      $("status").textContent =
+        "Memulai kamera AR...";
+
+      try {
+
+        await arSystem.start();
+
+      } catch (error) {
+
+        console.error(error);
+
+        active = false;
+        tracking = false;
+
+        try {
+          arSystem.stop();
+        } catch (stopError) {
+          console.warn(stopError);
+        }
+
+        $("menu").hidden = false;
+        $("hud").hidden = true;
+
+        $("menuStatus").textContent =
+          "Gagal membuka kamera atau memuat marker.";
+
+      }
+
+    });
+
+
+    // =========================================
+    // RETURN TO MAIN MENU
+    // =========================================
+
+    $("backBtn").addEventListener("click", () => {
+
+      active = false;
+      tracking = false;
+
+      if (arSystem) {
+
+        try {
+          arSystem.stop();
+        } catch (error) {
+          console.warn(error);
+        }
+
+      }
+
+      $("hud").hidden = true;
+      $("menu").hidden = false;
+      $("modal").hidden = true;
+      $("scanGuide").hidden = false;
+
+      $("menuStatus").textContent =
+        "Aplikasi sudah siap! Gunakan Kartu Edukasi untuk memulai.";
+
+    });
+
+
+    // =========================================
+    // OBSERVATION CONTROLS
+    // =========================================
+
+    $("collectionSelect").addEventListener(
+      "change",
+      event => selectCollection(event.target.value)
+    );
+
+
+    $("rotateLeft").onclick = () => {
+
+      if (!tracking) return;
+
+      yaw -= 30;
+
+      updateTransform();
+
+    };
+
+
+    $("rotateRight").onclick = () => {
+
+      if (!tracking) return;
+
+      yaw += 30;
+
+      updateTransform();
+
+    };
+
+
+    $("zoomOut").onclick = () => {
+
+      if (!tracking) return;
+
+      zoom = Math.max(0.4, zoom - 0.15);
+
+      updateTransform();
+
+    };
+
+
+    $("zoomIn").onclick = () => {
+
+      if (!tracking) return;
+
+      zoom = Math.min(2, zoom + 0.15);
+
+      updateTransform();
+
+    };
+
+
+    $("resetBtn").onclick = () => {
+
+      if (!tracking) return;
+
+      resetTransform();
+
+    };
+
+
+    // =========================================
+    // INFORMATION MODAL
+    // =========================================
+
+    function openModal(title, content) {
+
+      $("modalTitle").textContent = title;
+
+      $("modalBody").innerHTML = content;
+
+      $("modal").hidden = false;
+
+      document.querySelector(
+        ".modal-content"
+      ).scrollTop = 0;
+
+    }
+
+
+    $("closeModal").onclick = () => {
+
+      $("modal").hidden = true;
+
+    };
+
+
+    $("infoBtn").onclick = () => {
+
+      if (!tracking) return;
+
+      const item = COLLECTIONS[selected];
+
+      openModal(
+        item.name,
+        item.description
+      );
+
+    };
+
+
+    // =========================================
+    // COLLECTION MENU
+    // =========================================
+
+    $("collectionBtn").onclick = () => {
+
+      openModal(
+
+        "Daftar Koleksi Budaya",
+
+        COLLECTIONS.map((item, index) => `
+
+          <div class="collection-item">
+
+            <strong>
+              ${String(index + 1).padStart(2, "0")}.
+              ${item.name}
+            </strong>
+
+            <small>${item.category}</small>
+
+          </div>
+
+        `).join("")
+
+      );
+
+    };
+
+
+    // =========================================
+    // USER GUIDE
+    // =========================================
+
+    $("helpBtn").onclick = () => {
+
+      openModal(
+
+        "Panduan Penggunaan",
+
+        `
+
+          <ol>
+
+            <li>
+              Siapkan salah satu kartu edukasi.
+            </li>
+
+            <li>
+              Klik Button Mulai.
+            </li>
+
+            <li>
+              Izinkan browser menggunakan kamera (hak akses).
+            </li>
+
+            <li>
+              Arahkan kamera ke gambar pada kartu.
+            </li>
+
+            <li>
+              Tunggu hingga objek 3D muncul.
+            </li>
+
+            <li>
+              Gunakan kontrol rotasi dan zoom.
+            </li>
+
+            <li>
+              Klik Pelajari Objek Budaya untuk
+              membaca informasi.
+            </li>
+
+            <li>
+              Ganti kartu untuk mengamati
+              koleksi lainnya.
+            </li>
+
+          </ol>
+
+          <h3>Tips Penggunaan</h3>
+
+          <p>
+            Pastikan pencahayaan cukup dan
+            gambar kartu tidak tertutup atau
+            terkena pantulan cahaya berlebihan.
+          </p>
+
+        `
+
+      );
+
+    };
+
+
+    // =========================================
+    // ABOUT APPLICATION
+    // =========================================
+
+    $("aboutBtn").onclick = () => {
+
+      openModal(
+
+        "Tentang Aplikasi",
+
+        `
+
+          <h3>Bali Heritage AR Cards</h3>
+
+          <p>
+            Aplikasi kartu edukasi berbasis
+            Augmented Reality untuk memperkenalkan
+            warisan budaya Bali melalui visualisasi
+            model 3D dan materi edukasi.
+          </p>
+
+          <h3>Teknologi</h3>
+
+          <p>
+            HTML, CSS, JavaScript, A-Frame 1.5.0,
+            dan MindAR 1.2.5.
+          </p>
+
+          <h3>Pengembang</h3>
+
+          <p>
+            I Gede Ikhsa Garbhacita NP<br>
+            235150207111072
+          </p>
+
+          <p>
+            Program Studi Teknik Informatika<br>
+            Fakultas Ilmu Komputer<br>
+            Universitas Brawijaya
+          </p>
+
+          <h3>Final Project</h3>
+
+          <p>
+            Mata Kuliah Realitas Terkembang<br>
+            Project B - Aplikasi Augmented Reality<br>
+            Versi Prototipe P2 - 2026
+          </p>
+
+          <p>
+            Model 3D digunakan sebagai representasi
+            visual untuk keperluan edukasi.
+          </p>
+
+        `
+
+      );
+
+    };
+
+  </script>
+
+    <!-- MULTI IMAGE TARGET -->
+  <script src="./js/ar-multitarget.js"></script>
+
+  <!-- UI REFINEMENT AND BACKGROUND MUSIC -->
+  <script src="./heritage-ui.js"></script>
+sss
+  <!-- HERITAGE QUIZ -->
+  <!-- <script src="./js/heritage-quiz.js"></script> -->
+
+</body>
+
+</html>
