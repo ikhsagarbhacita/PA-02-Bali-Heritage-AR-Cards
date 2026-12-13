@@ -11,17 +11,6 @@
   const anchors = [];
   let currentTarget = -1;
 
-  // Pengaturan orientasi awal masing-masing model.
-  // Dapat disesuaikan setelah pengujian.
-  const MODEL_ROTATIONS = [
-    "90 0 0",   // Keris
-    "90 0 0",   // Barong
-    "90 0 0",   // Pendet
-    "90 0 0",   // Candi Bentar
-    "90 0 0",   // Rong Tiga
-    "90 0 0"    // Sugriwa
-  ];
-
   const TARGET_NAMES = [
     "Keris Bali",
     "Barong",
@@ -128,7 +117,7 @@
 
     pivot.setAttribute(
       "position",
-      "0 0 0.08"
+      "0 0 0.008"
     );
 
     pivot.setAttribute("visible", true);
@@ -138,11 +127,6 @@
     selectCollection(index);
 
     selector.value = String(index);
-
-    model.setAttribute(
-      "rotation",
-      MODEL_ROTATIONS[index]
-    );
 
     $("scanGuide").hidden = true;
 

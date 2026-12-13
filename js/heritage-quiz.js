@@ -243,6 +243,8 @@
     // INITIALIZATION
     // ==============================================
 
+    let quizSound = true;
+
     function initializeQuiz() {
 
         const menuButtons =
@@ -307,6 +309,8 @@
 
                     </div>
 
+                    <button id="hqSound" type="button" class="hq-secondary" aria-pressed="true">Suara Kuis: Aktif</button>
+
                     <button
                         id="hqClose"
                         class="hq-secondary">
@@ -327,6 +331,13 @@
             "click",
             openQuiz
         );
+
+        const soundButton = document.getElementById("hqSound");
+        soundButton.onclick = () => {
+            quizSound = HeritageAudio.toggleCues();
+            soundButton.setAttribute("aria-pressed", String(quizSound));
+            soundButton.textContent = quizSound ? "Suara Kuis: Aktif" : "Suara Kuis: Nonaktif";
+        };
 
         document.getElementById("hqClose")
             .addEventListener("click", closeQuiz);
@@ -378,6 +389,7 @@
     // ==============================================
 
     function openQuiz() {
+        HeritageAudio.stop();
 
         document.getElementById(
             "heritageQuiz"
@@ -644,6 +656,8 @@
         const correct =
             index === question.answer;
 
+        HeritageAudio.cue(correct ? "correct" : "wrong");
+
         if (correct) {
 
             score++;
@@ -752,6 +766,7 @@
     // ==============================================
 
     function showResults() {
+        HeritageAudio.cue("finish");
 
         const total = questions.length;
 

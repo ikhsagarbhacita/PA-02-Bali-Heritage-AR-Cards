@@ -324,4 +324,92 @@ button:hover:not(:disabled) {
   #scanGuide {
     width: min(46vw, 180px);
   }
+}.narration-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: .7rem 0;
+}
+.narration-controls button { margin: 0; }
+.narration-controls [role="status"] {
+  flex-basis: 100%;
+  margin: 0;
+}
+.narration-controls [role="status"]:empty { display: none; }
+.hq-header { flex-wrap: wrap; gap: .5rem; }
+#menu { overflow-y: auto; background: radial-gradient(ellipse at top left,#355843,#14291f 75%); padding: clamp(12px,4vw,48px); }
+.menu-content { width: min(1120px,100%); max-width: 1120px; margin: auto; border-radius: 20px; box-shadow: 0 22px 64px #08171088; }
+.menu-cover { position: relative; min-height: 360px; isolation: isolate; background-image: linear-gradient(0deg,#122b22ec,#12312336),url("../assets/images/candi_bentar.jpg"); padding: 28px; }
+.cover-deck { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 12%; }
+.cover-deck img { width: 34%; border-radius: 10px; box-shadow: 0 12px 24px #091c1790; transform: rotate(-12deg) translateX(12%); }
+.cover-deck img:nth-child(2) { transform: translateY(-12%); z-index: 1; }
+.cover-deck img:nth-child(3) { transform: rotate(12deg) translateX(-12%); }
+.cover-caption { position: relative; z-index: 2; font-size: clamp(21px,3vw,32px); }
+.menu-details { padding: clamp(20px,4vw,55px); }
+.menu-buttons button.secondary { padding-inline: .75rem; border-radius: 8px; }
+.collection-item img { width: clamp(70px,18vw,148px); height: auto; aspect-ratio: 3/4; object-fit: contain; }
+.collection-item a { display: inline-block; color: #224d36; margin: .5rem 0; }
+.collection-item button { min-height: 44px; }
+@media (max-width: 650px) {
+  #menu { display: block; padding-top: max(12px,env(safe-area-inset-top)); }
+  .menu-content { grid-template-columns: 1fr; }
+  .menu-cover { min-height: 215px; padding: 16px; }
+  .cover-deck img { width: min(25%,100px); }
+  .bottom-panel { max-height: 48dvh; overflow: auto; bottom: max(10px,env(safe-area-inset-bottom)); }
+}
+#menu[hidden] { display: none !important; }
+.card-downloads { display: flex; flex-wrap: wrap; gap: 0 .85rem; }
+#menu .menu-content {
+  border: 1px solid #bfa97980;
+  box-shadow: 0 30px 80px #07180fa6;
+  background: linear-gradient(140deg,#fcf8eb,#eee4cd);
+}
+.menu-details h1 { font-size: clamp(34px,5vw,62px); letter-spacing: -.035em; }
+#menu .menu-buttons { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; }
+#menu .menu-buttons button { white-space: normal; }
+#menu .menu-buttons #startBtn { grid-column: 1/-1; padding: 14px 18px; background: linear-gradient(110deg,#234d36,#173327); }
+#menu .menu-buttons button.secondary { border: 1px solid #b9a98192; background: #fffaf0a0; }
+#menu button, #hud button, #modal button, #heritageQuiz button {
+  transition: transform .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+@media(hover:hover) {
+  button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 15px #172d252a; }
+}
+button:active:not(:disabled) { transform: scale(.98); }
+button:focus-visible, a:focus-visible { outline: 3px solid #ad782a; outline-offset: 3px; }
+.modal-content { border-radius: 18px; box-shadow: 0 24px 62px #0d211c7d; }
+.modal:not([hidden]) .modal-content { animation: panel-in .22s ease-out both; }
+@keyframes panel-in { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+.material-extra { padding: .75rem 1rem; margin: 1rem 0; background: #ebe7d8; border-left: 3px solid #a5884e; border-radius: 0 10px 10px 0; }
+model-viewer { width: 100%; height: clamp(250px,50dvh,530px); border-radius: 12px; background: radial-gradient(ellipse,#456556,#122b22); }
+model-viewer + [role="status"]:empty { display: none; }
+#hud button[hidden] { display:none!important; }
+@media(max-width:390px) { #menu .menu-buttons { grid-template-columns: 1fr; } }
+@media(prefers-reduced-motion:reduce) {
+  #menu button, #hud button, #modal button, #heritageQuiz button { transition:none; }
+  .modal:not([hidden]) .modal-content { animation:none; }
+}
+#menu .menu-content {
+  grid-template-columns: minmax(0,1.07fr) minmax(0,1fr);
+  max-width: 1210px;
+  border-radius: 26px;
+}
+.menu-cover {
+  min-height: 560px;
+  background-image: linear-gradient(5deg,#11291af5 4%,#11291a30 90%),url("../assets/images/candi_bentar.jpg");
+  background-position: center 45%;
+}
+.cover-deck { inset: 0 0 8%; padding: 8%; }
+.cover-deck img { width: 38%; filter: drop-shadow(0 17px 18px #0a1d1799); }
+.cover-caption { padding-top: 14px; border-top: 1px solid #dcc38b96; max-width: 95%; }
+.menu-details h1 { font-size: clamp(42px,5.2vw,69px); line-height: 1; max-width: 11ch; }
+.menu-details .description { font-size: 1rem; max-width: 45ch; }
+#menu .menu-buttons #startBtn::after { content: " →"; float: right; padding-left: 1rem; color: #f0d7a1; }
+.resource-links { display: grid; gap: .55rem; margin-top: 1rem; }
+.resource-links a { border: 1px solid #ae9a70; border-radius: 8px; padding: .65rem .8rem; color: #224735; background: #fffaf0; }
+.resource-links a:hover { background: #f2e5c3; }
+@media(max-width: 650px) {
+  #menu .menu-content { grid-template-columns: 1fr; }
+  .menu-cover { min-height: 235px; }
+  .cover-deck img { width: 27%; max-width: 105px; }
 }

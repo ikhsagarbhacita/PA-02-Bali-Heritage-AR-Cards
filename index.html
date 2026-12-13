@@ -328,10 +328,10 @@
   </style>
 
   <!-- Penyesuaian desain -->
-  <link rel="stylesheet" href="./heritage-ui.css">
+  <link rel="stylesheet" href="./css/heritage-ui.css">
 
   <!-- Heritage Quiz -->
-  <!-- <link rel="stylesheet" href="./heritage-quiz.css"> -->
+  <link rel="stylesheet" href="./css/heritage-quiz.css">
 
 </head>
 
@@ -410,6 +410,8 @@
         imageTargetSrc: ./assets/markers/targets.mind;
         autoStart: false;
         maxTrack: 1;
+        warmupTolerance: 2;
+        missTolerance: 6;
         uiLoading: no;
         uiScanning: no;
         uiError: no;
@@ -423,6 +425,7 @@
       "
 
       vr-mode-ui="enabled: false"
+      xr-mode-ui="enabled: false"
 
       device-orientation-permission-ui="enabled: false"
 
@@ -455,11 +458,13 @@
 
         <a-entity
           id="modelPivot"
-          position="0 0 0.08">
+          position="0 0 0.008">
 
+          <a-ring radius-inner="0.43" radius-outer="0.445" position="0 0 -0.004"
+            material="shader: flat; color: #e3cf95; opacity: 0.8; transparent: true; side: double"></a-ring>
           <a-entity
             id="arModel"
-            rotation="90 0 0">
+            rotation="0 0 0">
           </a-entity>
 
         </a-entity>
@@ -495,7 +500,7 @@
 
     <div id="scanGuide">
       <span>
-        Posisikan gambar kartu di area ini
+        Miringkan kartu hingga gambar tetap terlihat
       </span>
     </div>
 
@@ -961,8 +966,10 @@
 
       clone.updateMatrixWorld(true);
 
-      const bounds = new THREE.Box3()
-        .setFromObject(clone);
+      const oriented = new THREE.Group();
+      oriented.rotation.x = Math.PI / 2;
+      oriented.add(clone);
+      const bounds = new THREE.Box3().setFromObject(oriented);
 
       const size = bounds.getSize(
         new THREE.Vector3()
@@ -982,14 +989,14 @@
         return;
       }
 
-      const scale = 0.9 / largest;
+      const scale = 1.18 / largest;
 
       const wrapper = new THREE.Group();
 
-      clone.position.sub(center);
+      oriented.position.set(-center.x, -center.y, -bounds.min.z);
+      wrapper.add(oriented);
 
-      wrapper.add(clone);
-
+      // Dasar model berada pada bidang kartu dan sumbu Z mempertahankan tinggi.
       wrapper.scale.setScalar(scale);
 
       model.setObject3D("mesh", wrapper);
@@ -1050,6 +1057,7 @@
 
       if (!COLLECTIONS[nextIndex]) return;
 
+      if (selected !== nextIndex) window.HeritageAudio?.stop();
       selected = nextIndex;
 
       const item = COLLECTIONS[selected];
@@ -1311,6 +1319,7 @@
 
     function openModal(title, content) {
 
+      window.HeritageAudio?.stop();
       $("modalTitle").textContent = title;
 
       $("modalBody").innerHTML = content;
@@ -1506,10 +1515,13 @@
   <script src="./js/ar-multitarget.js"></script>
 
   <!-- UI REFINEMENT AND BACKGROUND MUSIC -->
-  <script src="./heritage-ui.js"></script>
+  <script src="./js/heritage-audio.js"></script>
+  <script src="./js/heritage-material.js"></script>
+  <script src="./js/heritage-ui.js"></script>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
 sss
   <!-- HERITAGE QUIZ -->
-  <!-- <script src="./js/heritage-quiz.js"></script> -->
+  <script src="./js/heritage-quiz.js"></script>
 
 </body>
 
